@@ -54,7 +54,7 @@ A service appears on the booking page only when **"Available for online bookings
 
 Then open `https://YOUR-SITE.vercel.app/?utm_source=facebook&utm_medium=paid&utm_campaign=test` and make one real test booking with your own details. Check three things:
 - **Phorest:** the appointment is in the diary.
-- **GHL, straight away:** the contact exists with Source "Meta Ads", tags `booking page`, `booked online`, `source - meta ads`, `campaign - test`, `service - ...`, and a note that has the booking time and every UTM value.
+- **GHL, straight away:** the contact exists with Source "Meta Ads", tags `booked online`, `source - meta ads` and `campaign - test`, and a note that has the booking time and every UTM value.
 - **GHL, within 15 minutes:** the Make sync adds the appointment and the `phorest booked` tag to the same contact.
 
 Then cancel the test booking in Phorest.
@@ -91,7 +91,7 @@ The page settings are at the top of the script in `public/index.html`: clinic ad
 ## 4. What GHL receives for each booking
 
 - **Contact** (create or update, matched on email or phone): first and last name, email and phone (+44...). A **new** contact also gets a **Source**. An existing contact, such as a lead from the opt-in form, keeps the attribution GHL already captured, and the tags and note below still show where the booking came from. The Source is one of "Meta Ads", "Instagram (organic)", "Facebook (organic)", "Google Ads", "Google", "TikTok Ads", the `utm_source` name, "Website (...)" or "Booking page (direct)".
-- **Tags:** `booking page`, `booked online` (change these with `GHL_TAGS`), `source - <source>`, `campaign - <utm_campaign>`, `service - <Phorest service name>` (the same format as the Make sync), and `new client` or `returning client`.
+- **Tags:** just three, `booked online` (change it with `GHL_TAGS`), `source - <source>` and `campaign - <utm_campaign>`. The Make sync adds the service and booking tags, so they aren't repeated here.
 - **Note:** the treatment, price, date and time, staff member, lead source, every UTM value, marketing consent, and the Phorest client and booking IDs.
 
 Use the `booked online` tag or the `source - ...` tags as workflow and pipeline triggers. The GHL appointment itself comes from the Make sync, so nothing is created twice. If GHL is down, the booking still goes through and the error is written to the Vercel logs.

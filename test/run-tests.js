@@ -70,6 +70,7 @@ await t('booking a new client creates the client then the booking', async () => 
   assert.equal(created.mobile, '447700900222');
   assert.equal(created.email, 'amy@example.com');
   assert.equal(created.smsMarketingConsent, true);
+  assert.equal(created.gender, 'NOT_SPECIFIED');
   const bk = log.filter(l => l.path.endsWith('/booking')).pop().body;
   assert.equal(bk.bookingStatus, 'ACTIVE');
   assert.equal(bk.clientAppointmentSchedules[0].serviceSchedules[0].roomId, 'room1');
@@ -84,8 +85,7 @@ await t('booking a new client creates the client then the booking', async () => 
   const tags = log.find(l => l.path === '/ghl/contacts/ghl-c1/tags').body.tags;
   assert.ok(tags.includes('source - meta ads'));
   assert.ok(tags.includes('campaign - biab 40 dec'));
-  assert.ok(tags.includes('service - biab full set'));
-  assert.ok(tags.includes('new client'));
+  assert.deepEqual(tags, ['booked online', 'source - meta ads', 'campaign - biab 40 dec']);
   const note = log.find(l => l.path === '/ghl/contacts/ghl-c1/notes').body.body;
   assert.match(note, /utm_campaign: BIAB £40 Dec/);
   assert.match(note, /fbclid: abc/);

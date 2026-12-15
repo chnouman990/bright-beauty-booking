@@ -241,6 +241,8 @@ export async function findOrCreateClient({ firstName, lastName, phone, email, ma
       mobile,
       email: emailLc,
       creatingBranchId: branchId,
+      // Phorest otherwise defaults new clients to FEMALE
+      gender: 'NOT_SPECIFIED',
       smsReminderConsent: true,
       emailReminderConsent: true,
       smsMarketingConsent: !!marketingConsent,

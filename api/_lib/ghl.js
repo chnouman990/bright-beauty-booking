@@ -8,7 +8,7 @@ function ghlSettings() {
   return {
     token: process.env.GHL_API_KEY || '',
     locationId: process.env.GHL_LOCATION_ID || '',
-    extraTags: (process.env.GHL_TAGS || 'booking page,booked online').split(',').map(s => s.trim()).filter(Boolean),
+    extraTags: (process.env.GHL_TAGS || 'booked online').split(',').map(s => s.trim()).filter(Boolean),
   };
 }
 
@@ -61,8 +61,7 @@ export function leadSource(utm = {}) {
 export function ghlTags({ utm = {}, service, created }) {
   const tags = [...ghlSettings().extraTags, `source - ${slug(leadSource(utm))}`];
   if (utm.utm_campaign) tags.push(`campaign - ${slug(utm.utm_campaign)}`);
-  if (service) tags.push(`service - ${String(service).toLowerCase().trim().slice(0, 80)}`);
-  tags.push(created ? 'new client' : 'returning client');
+  // The service tag and client/booking tags come from the Make sync, so they're not repeated here.
   return [...new Set(tags)];
 }
 
