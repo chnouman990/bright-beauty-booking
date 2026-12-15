@@ -91,8 +91,12 @@ The page settings are at the top of the script in `public/index.html`: clinic ad
 ## 4. What GHL receives for each booking
 
 - **Contact** (create or update, matched on email or phone): first and last name, email and phone (+44...). A **new** contact also gets a **Source**. An existing contact, such as a lead from the opt-in form, keeps the attribution GHL already captured, and the tags and note below still show where the booking came from. The Source is one of "Meta Ads", "Instagram (organic)", "Facebook (organic)", "Google Ads", "Google", "TikTok Ads", the `utm_source` name, "Website (...)" or "Booking page (direct)".
-- **Tags:** just three, `booked online` (change it with `GHL_TAGS`), `source - <source>` and `campaign - <utm_campaign>`. The Make sync adds the service and booking tags, so they aren't repeated here.
+- **Tags:** `booked online` (change it with `GHL_TAGS`), `source - <source>`, `campaign - <utm_campaign>`, and `send booking confirmation` (the confirmation workflow removes it again). The Make sync adds the service and booking tags, so they aren't repeated here.
 - **Note:** the treatment, price, date and time, staff member, lead source, every UTM value, marketing consent, and the Phorest client and booking IDs.
+
+- **Custom fields:** `Booking Date` (e.g. "Tuesday 15 December 2026"), `Booking Time` ("11:00"), `Booking Service` and `Booking With`. Create these four contact fields in GHL first, under Settings > Custom Fields, with exactly these names. If they don't exist, the rest still works.
+
+**Confirmation email and SMS:** Phorest sends its own online-booking email only for bookings made on Phorest's booking site, not for bookings made through the API. So send the confirmation from GHL with a workflow. Trigger: **Contact Tag Added = `send booking confirmation`** (the page adds this tag to every booking). Actions: Send Email and Send SMS, using `{{contact.booking_service}}`, `{{contact.booking_date}}`, `{{contact.booking_time}}` and `{{contact.booking_with}}`. Add the reminders 24 hours before in the same place if Phorest isn't sending them. End the workflow with **Remove Tag `send booking confirmation`**, so the next booking from the same client triggers it again.
 
 Use the `booked online` tag or the `source - ...` tags as workflow and pipeline triggers. The GHL appointment itself comes from the Make sync, so nothing is created twice. If GHL is down, the booking still goes through and the error is written to the Vercel logs.
 

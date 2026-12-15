@@ -8,6 +8,7 @@ function ghlSettings() {
   return {
     token: process.env.GHL_API_KEY || '',
     locationId: process.env.GHL_LOCATION_ID || '',
+    confirmTag: process.env.GHL_CONFIRM_TAG ?? 'send booking confirmation',
     extraTags: (process.env.GHL_TAGS || 'booked online').split(',').map(s => s.trim()).filter(Boolean),
   };
 }
@@ -59,7 +60,9 @@ export function leadSource(utm = {}) {
 }
 
 export function ghlTags({ utm = {}, service, created }) {
-  const tags = [...ghlSettings().extraTags, `source - ${slug(leadSource(utm))}`];
+  const st = ghlSettings();
+  const tags = [...st.extraTags, `source - ${slug(leadSource(utm))}`];
+  if (st.confirmTag) tags.push(st.confirmTag);
   if (utm.utm_campaign) tags.push(`campaign - ${slug(utm.utm_campaign)}`);
   // The service tag and client/booking tags come from the Make sync, so they're not repeated here.
   return [...new Set(tags)];
@@ -84,6 +87,18 @@ export async function pushBookingToGhl({ input, summary, created, phorestClientI
   const isNew = upsert?.new === true;
   await ghl(`/contacts/${contactId}/tags`, { tags: ghlTags({ utm, service: phorestServiceName || summary.service, created }) })
     .catch(e => console.error('[booking] GHL tags failed', e.message));
+  // Booking details in custom fields, so a GHL workflow can send the confirmation with the date and time.
+  // Create these contact fields in GHL first (Settings > Custom Fields): Booking Date, Booking Time, Booking Service, Booking With.
+  const at = new Date(summary.at);
+  const fmt = o => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', ...o }).format(at);
+  await ghl(`/contacts/${contactId}`, {
+    customFields: [
+      { key: 'booking_date', field_value: fmt({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) },
+      { key: 'booking_time', field_value: fmt({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) },
+      { key: 'booking_service', field_value: summary.service },
+      { key: 'booking_with', field_value: summary.staffName || 'our team' },
+    ],
+  }, 'PUT').catch(e => console.error('[booking] GHL custom fields failed (create the Booking fields in GHL)', e.message));
   if (isNew) {
     await ghl(`/contacts/${contactId}`, { source }, 'PUT').catch(e => console.error('[booking] GHL source failed', e.message));
   }

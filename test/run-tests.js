@@ -81,11 +81,15 @@ await t('booking a new client creates the client then the booking', async () => 
   assert.equal(up.body.phone, '+447700900222');
   assert.equal(up.body.source, undefined);
   assert.equal(up.body.tags, undefined);
-  assert.equal(log.find(l => l.path === '/ghl/contacts/ghl-c1' && l.method === 'PUT').body.source, 'Meta Ads');
+  const puts = log.filter(l => l.path === '/ghl/contacts/ghl-c1' && l.method === 'PUT').map(l => l.body);
+  assert.equal(puts.find(b => b.source).source, 'Meta Ads');
+  const cf = puts.find(b => b.customFields).customFields;
+  assert.deepEqual(cf.map(f => f.key), ['booking_date', 'booking_time', 'booking_service', 'booking_with']);
+  assert.equal(cf[3].field_value, 'Carla');
   const tags = log.find(l => l.path === '/ghl/contacts/ghl-c1/tags').body.tags;
   assert.ok(tags.includes('source - meta ads'));
   assert.ok(tags.includes('campaign - biab 40 dec'));
-  assert.deepEqual(tags, ['booked online', 'source - meta ads', 'campaign - biab 40 dec']);
+  assert.deepEqual(tags, ['booked online', 'source - meta ads', 'send booking confirmation', 'campaign - biab 40 dec']);
   const note = log.find(l => l.path === '/ghl/contacts/ghl-c1/notes').body.body;
   assert.match(note, /utm_campaign: BIAB £40 Dec/);
   assert.match(note, /fbclid: abc/);
