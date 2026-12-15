@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book your appointment | Bright Beauty Clinic</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F2EE">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*:before,*:after{box-sizing:border-box}
+:root{--ink:#1F1A17;--ink2:#5B4E46;--bg:#F7F2EE;--sand:#EDE3DB;--line:#E2D6CC;--accent:#7D5D4C;--accent-d:#634738;--gold:#C9A77E;--ok:#3E7B55;--err:#B23B3B}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0;line-height:1.1;font-variant-numeric:lining-nums}
+p{margin:0}
+button{font:inherit;color:inherit}
+.app{max-width:560px;margin:0 auto;padding:18px 16px 120px;min-height:100vh}
+.embedded .app{min-height:0}
+/* header */
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.back{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:background .2s}
+.back:hover{background:var(--sand)}
+.back[hidden]{display:none}
+.back svg{width:18px;height:18px}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;letter-spacing:3px;font-weight:600;line-height:1}
+.brand span{font-size:9px;letter-spacing:5px;color:var(--ink2)}
+.steps{display:flex;gap:6px}
+.steps i{width:26px;height:4px;border-radius:4px;background:var(--line);transition:background .3s}
+.steps i.on{background:var(--accent)}
+.title{font-size:34px;margin:6px 0 4px}
+.sub{color:var(--ink2);font-size:14.5px;margin-bottom:18px}
+/* cards */
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.svc{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;margin-bottom:10px;transition:border-color .2s,transform .15s,box-shadow .2s}
+.svc:hover{border-color:var(--accent);box-shadow:0 10px 24px -16px rgba(31,26,23,.4)}
+.svc:active{transform:scale(.99)}
+.svc .nm{font-weight:600;font-size:15.5px}
+.svc .meta{font-size:13px;color:var(--ink2);margin-top:2px}
+.svc .ds{font-size:13px;color:var(--ink2);margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.svc .pr{margin-left:auto;font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:600;white-space:nowrap}
+.cat{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin:18px 0 8px}
+.chosen{display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:16px;padding:12px 14px}
+.chosen b{font-weight:600}
+.chosen .chg{margin-left:auto;background:none;border:0;color:var(--accent);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;padding:4px}
+/* staff chips */
+.lbl{font-size:12px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink2);margin:4px 0 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px;transition:all .2s}
+.chip img{width:26px;height:26px;border-radius:50%;object-fit:cover;margin-left:-8px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+/* days */
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:62px;padding:10px 0;border-radius:16px;border:1px solid var(--line);background:#fff;cursor:pointer;text-align:center;scroll-snap-align:start;transition:all .2s}
+.day small{display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink2)}
+.day b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;line-height:1.1;font-weight:600}
+.day span{display:block;font-size:11px;color:var(--ink2)}
+.day[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.day[aria-pressed=true] small,.day[aria-pressed=true] span{color:#E9DED5}
+.day.none{opacity:.45}
+.dayhead{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;margin:4px 0 10px}
+.grp{font-size:12px;font-weight:600;color:var(--ink2);margin:14px 0 8px;display:flex;align-items:center;gap:8px}
+.grp:after{content:"";flex:1;height:1px;background:var(--line)}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.time{min-height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-size:15px;transition:all .15s;font-variant-numeric:tabular-nums}
+.time:hover{border-color:var(--accent)}
+.time[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty{text-align:center;padding:26px 12px;color:var(--ink2);font-size:14.5px}
+.empty .btn{margin-top:14px}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 0.8s linear infinite;margin:26px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* form */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.fld input{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.fld input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(125,93,76,.15)}
+.fld.bad input{border-color:var(--err)}
+.fld .msg{font-size:12.5px;color:var(--err);margin-top:5px;display:none}
+.fld.bad .msg{display:block}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink2);margin:4px 0 12px;cursor:pointer}
+.chk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:none}
+.small{font-size:12.5px;color:var(--ink2)}
+.small a{color:var(--ink2)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.alert{background:#FBECEC;color:var(--err);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+/* summary bar */
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:20;transform:translateY(110%);transition:transform .3s}
+.bar.show{transform:none}
+.bar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .sum{flex:1;min-width:0;font-size:13px;color:var(--ink2);line-height:1.35}
+.bar .sum b{display:block;color:var(--ink);font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:600;font-size:15px;cursor:pointer;transition:transform .2s,background .2s,opacity .2s;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#000}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn.light{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.block{width:100%}
+/* done */
+.done{text-align:center;padding-top:20px}
+.tick{width:74px;height:74px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.tick svg{width:36px;height:36px}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.done .card{text-align:left;margin:20px 0}
+.done .li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--sand);font-size:14.5px}
+.done .li:last-child{border:0}
+.done .li span{color:var(--ink2)}
+.done .li b{text-align:right;font-weight:600}
+.done .acts{display:grid;gap:10px}
+.view{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.demo{background:var(--gold);color:var(--ink);text-align:center;font-size:12px;font-weight:600;padding:6px;letter-spacing:.5px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="demo-banner" class="demo" hidden>Preview mode: sample times, nothing is booked</div>
+<main class="app" id="app" aria-live="polite">
+  <header class="hd">
+    <button class="back" id="back" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="brand"><b>BRIGHT BEAUTY</b><span>CLINIC</span></div>
+    <div class="steps" aria-hidden="true"><i></i><i></i><i></i></div>
+  </header>
+  <div id="view"></div>
+</main>
+<div class="bar" id="bar"><div class="in"><div class="sum" id="bar-sum"></div><button class="btn" id="bar-btn" type="button">Continue</button></div></div>
+
+<script>
+/* ======== EDIT THESE SETTINGS ======== */
+var CONFIG = {
+  clinicName: "Bright Beauty Clinic",
+  clinicAddress: "",                 // shown on the confirmation and in the calendar file
+  clinicPhone: "",                   // e.g. "07123 456789": shown if something goes wrong
+  fallbackBookingUrl: "https://www.phorest.com/salon/brightbeautyclinic",
+  privacyUrl: "#",
+  cancellationNote: "Need to change your time? Just reply to your confirmation text or call us.",
+  metaPixelId: "",                   // optional: fires Schedule when someone books (leave empty if the parent page tracks it)
+  defaultService: "",                // optional: a Phorest service ID, or part of its name, e.g. "BIAB"
+  apiBase: ""                        // leave empty when this page is hosted with the /api functions
+};
+/* ===================================== */
+(function(){
+'use strict';
+var TZ='Europe/London';
+var $=function(s,r){return (r||document).querySelector(s);};
+var params=new URLSearchParams(location.search);
+var hash=new URLSearchParams(location.hash.replace(/^#/,''));
+var P=function(k){return hash.get(k)||params.get(k)||'';};
+var DEMO=params.get('demo')==='1';
+var EMBED=window.self!==window.top;
+if(EMBED) document.documentElement.classList.add('embedded');
+if(DEMO) $('#demo-banner').hidden=false;
+
+var state={step:0,cfg:null,service:null,staffId:'',date:'',slot:null,dayCache:{},details:{
+  firstName:P('first_name')||P('firstName'),lastName:P('last_name')||P('lastName'),phone:P('phone'),email:P('email'),consent:false}};
+var UTM_KEYS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','fbclid','gclid','ad_id','adset_id','campaign_id'];
+var utm=(function(){var o={},saved={};try{saved=JSON.parse(sessionStorage.getItem('bb_utm')||'{}');}catch(e){}
+  UTM_KEYS.forEach(function(k){var v=params.get(k)||hash.get(k)||saved[k];if(v)o[k]=String(v).slice(0,150);});
+  if(!EMBED&&document.referrer&&!o.referrer){try{var h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)o.referrer=h;}catch(e){}}
+  try{sessionStorage.setItem('bb_utm',JSON.stringify(o));}catch(e){} return o;})();
+var source=Object.keys(utm).map(function(k){return k+'='+utm[k].slice(0,60);}).join(' ');
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function money(n){if(n==null)return '';return '£'+(Number(n)%1?Number(n).toFixed(2):Number(n));}
+function mins(n){if(!n)return '';var h=Math.floor(n/60),m=n%60;return (h?h+' hr'+(h>1?'s':''):'')+(h&&m?' ':'')+(m?m+' min':'');}
+function fmt(d,o){return new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:TZ},o)).format(d);}
+function ymdLondon(d){return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);}
+function addDays(ymd,n){var d=new Date(ymd+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function noonOf(ymd){return new Date(ymd+'T12:00:00Z');}
+function hourLondon(d){return Number(fmt(d,{hour:'2-digit',hourCycle:'h23'}));}
+function staffName(id){var s=(state.cfg.staff||[]).filter(function(x){return x.id===id;})[0];return s?(s.firstName||s.name):'';}
+function track(ev,data){
+  try{ if(window.fbq) fbq('track',ev,data||{}); }catch(e){}
+  try{ if(window.gtag) gtag('event',ev==='Schedule'?'generate_lead':ev,data||{}); }catch(e){}
+  postParent({type:'event',event:ev,data:data||{}});
+}
+function postParent(msg){ if(!EMBED) return; try{ msg.source='bright-beauty-booking'; window.parent.postMessage(msg,'*'); }catch(e){} }
+function sendHeight(){ postParent({type:'height',height:document.documentElement.scrollHeight}); }
+if(EMBED){ new ResizeObserver(sendHeight).observe(document.body); }
+
+/* ---------- API (real or demo) ---------- */
+function api(path,body){
+  if(DEMO) return demoApi(path,body);
+  return fetch((CONFIG.apiBase||'')+'/api/'+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok){var e=new Error(j.error||'Request failed');e.status=r.status;e.data=j;throw e;} return j;});});
+}
+function demoApi(path,body){
+  var today=ymdLondon(new Date());
+  return new Promise(function(res,rej){setTimeout(function(){
+    if(path==='config') return res({today:today,maxDaysAhead:42,
+      services:[{id:'biab',name:'BIAB Full Set (new clients)',category:'Nails',price:40,duration:60,description:'Builder gel for strong, natural nails. Free removal, French or solid colour.',disqualifiedStaff:[]},
+                {id:'infill',name:'BIAB Infill',category:'Nails',price:40,duration:60,description:'',disqualifiedStaff:[]},
+                {id:'gel',name:'Gel Manicure',category:'Nails',price:30,duration:45,description:'',disqualifiedStaff:[]},
+                {id:'lip',name:'1ml Lip Filler',category:'Aesthetics',price:150,duration:45,description:'',disqualifiedStaff:['s2']}],
+      staff:[{id:'s1',name:'Carla',firstName:'Carla',imageUrl:'',disqualifiedServices:[]},{id:'s2',name:'Charlotte',firstName:'Charlotte',imageUrl:'',disqualifiedServices:[]}]});
+    if(path==='availability'){
+      var d=noonOf(body.date).getUTCDay(); if(d===0) return res({slots:[]});
+      var seed=Number(body.date.replace(/-/g,''))%7, out=[];
+      for(var h=9;h<18;h++)for(var m=0;m<60;m+=30){ if((h*2+m/30+seed)%3===0) continue;
+        var at=new Date(body.date+'T'+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':00Z'); // demo only
+        if(at.getTime()<Date.now()+2*3600e3) continue;
+        out.push({at:at.toISOString(),staffId:body.staffId||((h+m)%2?'s1':'s2')}); }
+      return res({slots:out});
+    }
+    if(path==='book') return res({ok:true,booking:{bookingId:'demo',service:state.service.name,price:state.service.price,duration:state.service.duration,at:body.at,staffName:staffName(state.slot.staffId)}});
+    rej(new Error('Unknown'));
+  },350);});
+}
+
+/* ---------- rendering ---------- */
+var view=$('#view'), bar=$('#bar'), barSum=$('#bar-sum'), barBtn=$('#bar-btn'), back=$('#back');
+function setStep(n){
+  state.step=n;
+  document.querySelectorAll('.steps i').forEach(function(el,i){el.classList.toggle('on',i<=Math.min(n,2));});
+  var canBack=(n===1&&state.cfg.services.length>1)||n===2;
+  back.hidden=!canBack;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showBar(sum,label,enabled,onClick){
+  if(!sum){bar.classList.remove('show');return;}
+  barSum.innerHTML=sum; barBtn.textContent=label; barBtn.disabled=!enabled; barBtn.onclick=onClick; bar.classList.add('show');
+}
+function errorView(msg){
+  view.innerHTML='<div class="view empty"><h2 class="title">Sorry</h2><p>'+esc(msg)+'</p>'+
+    (CONFIG.fallbackBookingUrl?'<a class="btn" href="'+esc(CONFIG.fallbackBookingUrl)+'" target="_blank" rel="noopener">Book on our booking site</a>':'')+
+    (CONFIG.clinicPhone?'<p class="small" style="margin-top:12px">Or call us on <a href="tel:'+esc(CONFIG.clinicPhone.replace(/\s/g,''))+'">'+esc(CONFIG.clinicPhone)+'</a></p>':'')+'</div>';
+  showBar(null);
+}
+
+/* Step 0: service */
+function renderServices(){
+  setStep(0); showBar(null);
+  var svcs=state.cfg.services, cats={}, order=[];
+  svcs.forEach(function(s){var c=s.category||'Treatments'; if(!cats[c]){cats[c]=[];order.push(c);} cats[c].push(s);});
+  var h='<div class="view"><h1 class="title">Book your appointment</h1><p class="sub">Choose a treatment. It takes under a minute.</p>';
+  order.forEach(function(c){
+    if(order.length>1) h+='<div class="cat">'+esc(c)+'</div>';
+    cats[c].forEach(function(s){
+      h+='<button class="card svc" type="button" data-id="'+esc(s.id)+'"><div><div class="nm">'+esc(s.name)+'</div><div class="meta">'+esc(mins(s.duration))+'</div>'+
+        (s.description?'<div class="ds">'+esc(s.description)+'</div>':'')+'</div><div class="pr">'+esc(money(s.price))+'</div></button>';
+    });
+  });
+  view.innerHTML=h+'</div>';
+  view.querySelectorAll('.svc').forEach(function(b){b.onclick=function(){
+    state.service=svcs.filter(function(s){return s.id===b.getAttribute('data-id');})[0];
+    state.staffId=''; state.slot=null; state.date=''; state.dayCache={};
+    track('ViewContent',{content_name:state.service.name});
+    renderTimes(true);
+  };});
+}
+
+/* Step 1: staff + date + time */
+function eligibleStaff(){
+  var s=state.service;
+  return state.cfg.staff.filter(function(st){return (s.disqualifiedStaff||[]).indexOf(st.id)<0&&(st.disqualifiedServices||[]).indexOf(s.id)<0;});
+}
+function cacheKey(date){return state.service.id+'|'+state.staffId+'|'+date;}
+function loadDay(date){
+  var k=cacheKey(date);
+  if(state.dayCache[k]) return Promise.resolve(state.dayCache[k]);
+  return api('availability',{serviceId:state.service.id,staffId:state.staffId||undefined,date:date}).then(function(r){state.dayCache[k]=r.slots||[];return state.dayCache[k];});
+}
+function renderTimes(findFirst){
+  setStep(1);
+  var s=state.service, staff=eligibleStaff(), today=state.cfg.today, n=state.cfg.maxDaysAhead||42;
+  var h='<div class="view"><div class="card chosen"><div><b>'+esc(s.name)+'</b><br><span class="small">'+esc([mins(s.duration),money(s.price)].filter(Boolean).join(' · '))+'</span></div>'+
+    (state.cfg.services.length>1?'<button class="chg" type="button" id="chg">Change</button>':'')+'</div>';
+  if(staff.length>1){
+    h+='<div class="lbl">With</div><div class="chips" role="group" aria-label="Team member"><button class="chip" type="button" data-staff="" aria-pressed="'+(!state.staffId)+'">Anyone available</button>';
+    staff.forEach(function(st){h+='<button class="chip" type="button" data-staff="'+esc(st.id)+'" aria-pressed="'+(state.staffId===st.id)+'">'+(st.imageUrl?'<img src="'+esc(st.imageUrl)+'" alt="">':'')+esc(st.firstName||st.name)+'</button>';});
+    h+='</div>';
+  }
+  h+='<div class="lbl">Pick a day</div><div class="days" id="days" role="group" aria-label="Day">';
+  for(var i=0;i<=n;i++){var d=addDays(today,i),nd=noonOf(d);
+    h+='<button class="day" type="button" data-date="'+d+'" aria-pressed="'+(state.date===d)+'"><small>'+(i===0?'Today':fmt(nd,{weekday:'short',timeZone:'UTC'}))+'</small><b>'+fmt(nd,{day:'numeric',timeZone:'UTC'})+'</b><span>'+fmt(nd,{month:'short',timeZone:'UTC'})+'</span></button>';}
+  h+='</div><div id="slots"></div></div>';
+  view.innerHTML=h;
+  var chg=$('#chg'); if(chg) chg.onclick=renderServices;
+  view.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){state.staffId=c.getAttribute('data-staff');state.slot=null;renderTimes(true);};});
+  view.querySelectorAll('.day').forEach(function(b){b.onclick=function(){selectDay(b.getAttribute('data-date'));};});
+  updateTimesBar();
+  if(findFirst||!state.date) findNext(today,0); else selectDay(state.date);
+}
+function markDay(date){
+  view.querySelectorAll('.day').forEach(function(b){var on=b.getAttribute('data-date')===date;b.setAttribute('aria-pressed',on);if(on)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});});
+}
+function findNext(from,tries){
+  var box=$('#slots'); if(!box) return;
+  box.innerHTML='<div class="spin" aria-label="Finding the next free times"></div>';
+  var last=addDays(state.cfg.today,state.cfg.maxDaysAhead||42);
+  (function step(d,t){
+    if(d>last||t>=21){ state.date=from; markDay(from); box.innerHTML='<div class="empty">No free times in the next few weeks'+(state.staffId?' with '+esc(staffName(state.staffId))+'. Try "Anyone available".':'.')+'</div>'; return; }
+    loadDay(d).then(function(slots){
+      var btn=view.querySelector('.day[data-date="'+d+'"]');
+      if(!slots.length){ if(btn) btn.classList.add('none'); return step(addDays(d,1),t+1); }
+      selectDay(d);
+    }).catch(function(e){ box.innerHTML='<div class="empty">'+esc(e.message)+'<br><button class="btn light" type="button" id="retry">Try again</button></div>'; $('#retry').onclick=function(){findNext(d,t);}; });
+  })(from,tries);
+}
+function selectDay(date){
+  state.date=date; markDay(date);
+  var box=$('#slots'); box.innerHTML='<div class="spin"></div>';
+  loadDay(date).then(function(slots){
+    if(state.date!==date) return;
+    var nd=noonOf(date);
+    var h='<div class="dayhead">'+fmt(nd,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+'</div>';
+    if(!slots.length){
+      h+='<div class="empty">No free times on this day.<br><button class="btn light" type="button" id="next">Show next free day</button></div>';
+      box.innerHTML=h; var btn=view.querySelector('.day[data-date="'+date+'"]'); if(btn) btn.classList.add('none');
+      $('#next').onclick=function(){findNext(addDays(date,1),0);}; return;
+    }
+    var groups=[['Morning',0,12],['Afternoon',12,17],['Evening',17,24]];
+    groups.forEach(function(g){
+      var list=slots.filter(function(s){var hr=hourLondon(new Date(s.at));return hr>=g[1]&&hr<g[2];});
+      if(!list.length) return;
+      h+='<div class="grp">'+g[0]+'</div><div class="times">';
+      list.forEach(function(s){h+='<button class="time" type="button" data-at="'+esc(s.at)+'" aria-pressed="'+(!!state.slot&&state.slot.at===s.at)+'">'+fmt(new Date(s.at),{hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+'</button>';});
+      h+='</div>';
+    });
+    box.innerHTML=h;
+    box.querySelectorAll('.time').forEach(function(b){b.onclick=function(){
+      state.slot=slots.filter(function(s){return s.at===b.getAttribute('data-at');})[0];
+      box.querySelectorAll('.time').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+      updateTimesBar();
+    };});
+  }).catch(function(e){ box.innerHTML='<div class="empty">'+esc(e.message)+'<br><button class="btn light" type="button" id="retry">Try again</button></div>'; $('#retry').onclick=function(){delete state.dayCache[cacheKey(date)];selectDay(date);}; });
+}
+function slotLabel(){
+  if(!state.slot) return '';
+  var d=new Date(state.slot.at), who=staffName(state.slot.staffId);
+  return fmt(d,{weekday:'short',day:'numeric',month:'short'})+', '+fmt(d,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+(who?' with '+esc(who):'');
+}
+function updateTimesBar(){
+  showBar(state.slot?'<b>'+slotLabel()+'</b>'+esc(state.service.name):'<b>'+esc(state.service.name)+'</b>Pick a time',
+    'Continue',!!state.slot,function(){renderDetails();});
+}
+
+/* Step 2: details */
+function renderDetails(){
+  setStep(2);
+  var d=state.details;
+  view.innerHTML='<div class="view"><h1 class="title">Your details</h1><p class="sub">'+esc(state.service.name)+'<br><b style="color:var(--ink)">'+slotLabel()+'</b></p>'+
+    '<div id="alert"></div><form id="f" novalidate>'+
+    '<div class="row"><div class="fld" data-f="firstName"><label for="fn">First name</label><input id="fn" name="firstName" autocomplete="given-name" required value="'+esc(d.firstName)+'"><div class="msg"></div></div>'+
+    '<div class="fld" data-f="lastName"><label for="ln">Last name</label><input id="ln" name="lastName" autocomplete="family-name" required value="'+esc(d.lastName)+'"><div class="msg"></div></div></div>'+
+    '<div class="fld" data-f="phone"><label for="ph">Mobile number</label><input id="ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07..." required value="'+esc(d.phone)+'"><div class="msg"></div></div>'+
+    '<div class="fld" data-f="email"><label for="em">Email</label><input id="em" name="email" type="email" inputmode="email" autocomplete="email" required value="'+esc(d.email)+'"><div class="msg"></div></div>'+
+    '<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>'+
+    '<label class="chk"><input type="checkbox" name="consent"'+(d.consent?' checked':'')+'><span>Send me offers and nail tips by text and email. You can opt out at any time.</span></label>'+
+    '<p class="small">We\'ll text and email your confirmation and reminders. '+esc(CONFIG.cancellationNote)+' See our <a href="'+esc(CONFIG.privacyUrl)+'" target="_blank" rel="noopener">privacy policy</a>.</p>'+
+    '<button type="submit" hidden></button></form></div>';
+  var f=$('#f');
+  f.onsubmit=function(e){e.preventDefault();submit();};
+  f.querySelectorAll('input').forEach(function(i){i.addEventListener('input',function(){var w=i.closest('.fld');if(w)w.classList.remove('bad');});});
+  showBar('<b>'+slotLabel()+'</b>'+esc(state.service.name)+(state.service.price!=null?' · '+money(state.service.price):''),'Confirm booking',true,submit);
+  if(!d.firstName) setTimeout(function(){ var fn=$('#fn'); if(fn&&!EMBED) fn.focus(); },300);
+}
+function validUkMobile(v){var d=String(v).replace(/[^\d+]/g,'').replace(/^\+/,'').replace(/^0044/,'44').replace(/^0/,'44');if(/^7\d{9}$/.test(d))d='44'+d;return /^447\d{9}$/.test(d);}
+function setErr(name,msg){var w=view.querySelector('.fld[data-f="'+name+'"]');if(!w)return;w.classList.add('bad');w.querySelector('.msg').textContent=msg;}
+function submit(){
+  var f=$('#f'), fd=new FormData(f), d=state.details;
+  d.firstName=(fd.get('firstName')||'').trim(); d.lastName=(fd.get('lastName')||'').trim();
+  d.phone=(fd.get('phone')||'').trim(); d.email=(fd.get('email')||'').trim(); d.consent=!!fd.get('consent');
+  var bad=false;
+  if(!d.firstName){setErr('firstName','Please enter your first name');bad=true;}
+  if(!d.lastName){setErr('lastName','Please enter your last name');bad=true;}
+  if(!validUkMobile(d.phone)){setErr('phone','Please enter a UK mobile number, e.g. 07700 900123');bad=true;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)){setErr('email','Please enter a valid email');bad=true;}
+  if(bad){var first=view.querySelector('.fld.bad input');if(first)first.focus();return;}
+  barBtn.disabled=true; barBtn.textContent='Booking…'; $('#alert').innerHTML='';
+  api('book',{serviceId:state.service.id,staffId:state.staffId||'',at:state.slot.at,firstName:d.firstName,lastName:d.lastName,phone:d.phone,email:d.email,marketingConsent:d.consent,website:fd.get('website')||'',source:source,utm:utm})
+    .then(function(r){renderDone(r.booking);})
+    .catch(function(e){
+      barBtn.disabled=false; barBtn.textContent='Confirm booking';
+      if(e.data&&e.data.fields){Object.keys(e.data.fields).forEach(function(k){setErr(k,e.data.fields[k]);});}
+      if(e.data&&e.data.code==='slot_taken'){
+        delete state.dayCache[cacheKey(state.date)]; state.slot=null;
+        renderTimes(false);
+        setTimeout(function(){var s=$('#slots');if(s)s.insertAdjacentHTML('beforebegin','<div class="alert">'+esc(e.message)+'</div>');},50);
+        return;
+      }
+      $('#alert').innerHTML='<div class="alert">'+esc(e.message||'Something went wrong. Please try again.')+(CONFIG.clinicPhone?' Or call us on '+esc(CONFIG.clinicPhone)+'.':'')+'</div>';
+    });
+}
+
+/* Step 3: done */
+function renderDone(b){
+  setStep(3); back.hidden=true; showBar(null);
+  var d=new Date(b.at);
+  track('Schedule',{content_name:b.service,value:b.price||0,currency:'GBP'});
+  postParent({type:'booked',service:b.service,at:b.at,price:b.price});
+  view.innerHTML='<div class="view done"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>'+
+    '<h1 class="title">You\'re booked'+(state.details.firstName?', '+esc(state.details.firstName):'')+'!</h1><p class="sub">We\'ve sent your confirmation to '+esc(state.details.email)+'.</p>'+
+    '<div class="card"><div class="li"><span>Treatment</span><b>'+esc(b.service)+'</b></div>'+
+    '<div class="li"><span>When</span><b>'+fmt(d,{weekday:'long',day:'numeric',month:'long'})+'<br>'+fmt(d,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+'</b></div>'+
+    (b.staffName?'<div class="li"><span>With</span><b>'+esc(b.staffName)+'</b></div>':'')+
+    (b.price!=null?'<div class="li"><span>Price</span><b>'+esc(money(b.price))+'</b></div>':'')+
+    (CONFIG.clinicAddress?'<div class="li"><span>Where</span><b>'+esc(CONFIG.clinicAddress)+'</b></div>':'')+'</div>'+
+    '<div class="acts"><button class="btn block" type="button" id="ics">Add to my calendar</button></div>'+
+    '<p class="small" style="margin-top:16px">'+esc(CONFIG.cancellationNote)+'</p></div>';
+  $('#ics').onclick=function(){downloadIcs(b);};
+}
+function downloadIcs(b){
+  var start=new Date(b.at), end=new Date(start.getTime()+(b.duration||60)*60000);
+  var z=function(d){return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');};
+  var e=function(s){return String(s||'').replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n');};
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bright Beauty//Booking//EN','BEGIN:VEVENT','UID:'+(b.bookingId||Date.now())+'@brightbeauty','DTSTAMP:'+z(new Date()),
+    'DTSTART:'+z(start),'DTEND:'+z(end),'SUMMARY:'+e(b.service+' at '+CONFIG.clinicName),'LOCATION:'+e(CONFIG.clinicAddress),
+    'DESCRIPTION:'+e((b.staffName?'With '+b.staffName+'. ':'')+CONFIG.cancellationNote),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download='bright-beauty-appointment.ics';
+  document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+}
+
+back.onclick=function(){ if(state.step===2) renderTimes(false); else if(state.step===1) renderServices(); };
+
+/* optional Meta Pixel */
+if(CONFIG.metaPixelId&&!window.fbq){
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init',CONFIG.metaPixelId); fbq('track','PageView');
+}
+
+/* start */
+view.innerHTML='<div class="spin"></div>';
+api('config').then(function(cfg){
+  state.cfg=cfg;
+  if(!cfg.services||!cfg.services.length) return errorView('Online booking isn\'t open yet.');
+  var want=(P('service')||CONFIG.defaultService||'').toLowerCase();
+  var pick=null;
+  if(want) pick=cfg.services.filter(function(s){return s.id.toLowerCase()===want;})[0]||cfg.services.filter(function(s){return s.name.toLowerCase().indexOf(want)>-1;})[0];
+  if(!pick&&cfg.services.length===1) pick=cfg.services[0];
+  var wantStaff=P('staff').toLowerCase();
+  if(wantStaff){var st=cfg.staff.filter(function(x){return x.id.toLowerCase()===wantStaff||(x.firstName||'').toLowerCase()===wantStaff;})[0];if(st)state.staffId=st.id;}
+  if(pick){state.service=pick;renderTimes(true);} else renderServices();
+}).catch(function(e){errorView(e.message||'Online booking is unavailable right now.');});
+})();
+</script>
+</body>
+</html>
